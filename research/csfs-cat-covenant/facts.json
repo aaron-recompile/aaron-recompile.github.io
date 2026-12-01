@@ -6,7 +6,6 @@
   "orcid": "https://orcid.org/0009-0001-1599-092X",
   "date": "2026-06-25",
   "pages": 29,
-  "pdf": "https://bitcoincoding.dev/research/csfs-cat-covenant/paper.pdf",
   "ssrn": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7003839",
   "discussion": "https://delvingbitcoin.org/t/2659",
   "reproduction": "https://github.com/aaron-recompile/btcaaron/tree/main/examples/csfs_cat_covenant_parity",

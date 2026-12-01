@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bitcoincoding.dev/</loc></url>
   <url><loc>https://bitcoincoding.dev/research/csfs-cat-covenant/</loc></url>
+  <url><loc>https://bitcoincoding.dev/research/ctv-without-ctv/</loc></url>
   <url><loc>https://bitcoincoding.dev/experiments/eltoo-apo-ctv/</loc></url>
   <url><loc>https://bitcoincoding.dev/experiments/prevout-binding/</loc></url>
   <url><loc>https://bitcoincoding.dev/experiments/csfs-rekey-ladder/</loc></url>

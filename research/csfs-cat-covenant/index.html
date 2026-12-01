@@ -19,7 +19,6 @@
 <meta name="citation_title" content="Capability Parity of CSFS+CAT with CTV and ANYPREVOUT for Common Covenant Patterns: On-Chain Evidence from Inquisition Signet">
 <meta name="citation_author" content="Zhang, Aaron">
 <meta name="citation_publication_date" content="2026/06/25">
-<meta name="citation_pdf_url" content="https://bitcoincoding.dev/research/csfs-cat-covenant/paper.pdf">
 <meta name="citation_abstract_html_url" content="https://bitcoincoding.dev/research/csfs-cat-covenant/">
 <meta name="citation_language" content="en">
 <meta name="citation_keywords" content="Bitcoin covenants; OP_CAT; OP_CHECKSIGFROMSTACK; Tapscript; sighash preimage introspection; OP_CHECKTEMPLATEVERIFY; ANYPREVOUT; eltoo; Bitcoin Inquisition signet">
@@ -77,11 +76,6 @@
      "sameAs": "https://www.wikidata.org/wiki/Q1465057"
     }
    ],
-   "encoding": {
-    "@type": "MediaObject",
-    "contentUrl": "https://bitcoincoding.dev/research/csfs-cat-covenant/paper.pdf",
-    "encodingFormat": "application/pdf"
-   },
    "sameAs": [
     "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7003839"
    ],
@@ -124,7 +118,7 @@
 <p class="subtitle">Capability Parity of CSFS+CAT with CTV and ANYPREVOUT for Common Covenant Patterns: On-Chain Evidence from Inquisition Signet</p>
 <p class="lede">With confirmed transactions on Bitcoin Inquisition signet, OP_CHECKSIGFROMSTACK plus OP_CAT reproduces the covenant capabilities of CTV and ANYPREVOUT for output binding, input binding and eltoo-style state replacement, for signer-participating spends.</p>
 <div class="facts"><span class="chip">Aaron Zhang</span><span class="chip">29 pages</span><span class="chip ok">✓ 3 on-chain demonstrations</span></div>
-<div class="actions"><a class="btn primary" href="paper.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Read the PDF</a><a class="btn" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7003839">SSRN</a><a class="btn" href="https://delvingbitcoin.org/t/2659"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Delving Bitcoin</a></div></div></header>
+<div class="actions"><a class="btn primary" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7003839"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Read on SSRN</a><a class="btn" href="https://delvingbitcoin.org/t/2659"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Delving Bitcoin</a></div></div></header>
 <section><h2>Abstract</h2><p>We show, with confirmed on-chain transactions on Bitcoin Inquisition signet, that the combination of OP_CHECKSIGFROMSTACK (BIP 348) and OP_CAT (BIP 347) reproduces the covenant capabilities of OP_CHECKTEMPLATEVERIFY (BIP 119) and BIP 118 ANYPREVOUT for three common patterns: output binding and input binding, built directly from CSFS+CAT, and the eltoo state-replacement pattern, realized through a CSFS delegation ladder with CTV settlement. The claim covers spends where the spending signer participates.</p><p>The approach rests on two techniques. <strong>Same-signature binding</strong>: one Schnorr signature must satisfy both OP_CHECKSIG against the node-computed sighash and OP_CHECKSIGFROMSTACK against a witness-provided preimage, which forces the witness preimage to be byte-identical to the real one. <strong>Preimage decomposition</strong>: OP_CAT, OP_SIZE and witness padding emulate the disabled OP_SUBSTR, so Script can extract and verify any field of the preimage. Together they recover <code>sha_outputs</code>, <code>sha_prevouts</code> and <code>sha_amounts</code>.</p></section>
 <section><h2>Three on-chain demonstrations</h2><div class="tablewrap"><table><thead><tr><th>Pattern</th><th>Transaction</th><th>Block</th><th></th></tr></thead><tbody><tr><td><strong>Output binding</strong><br><span style="color:var(--muted)">the same output template as CTV: <code>sha_outputs</code> forced to a hardcoded value</span></td><td class="mono"><a href="https://mempool.space/signet/tx/2f345180bc6654353a247a50559c0be42153707b2ca29b621e57671ed41f37e6">2f345180…37e6</a></td><td class="mono">300379</td><td><a href="https://delvingbitcoin.org/t/taproot-native-prevout-binding-via-sighash-preimage-decomposition/2483/3">Write-up</a></td></tr><tr><td><strong>Input binding</strong><br><span style="color:var(--muted)">beyond CTV's template: spend A only if B is co-spent</span></td><td class="mono"><a href="https://mempool.space/signet/tx/7311da6e30886fab6594b633bcb97e4436d49f02ecc244d4bc7c59cb1ea83558">7311da6e…3558</a></td><td class="mono">300156</td><td><a href="/experiments/prevout-binding/">Experiment page</a></td></tr><tr><td><strong>Eltoo state replacement</strong><br><span style="color:var(--muted)">APO's use case through a CSFS + CTV delegation ladder: O(n) delegation, not O(1) rebinding</span></td><td class="mono"><a href="https://mempool.space/signet/tx/b96324da612950339f564fbc88fe1d5c5751070e57bf796d32ee7171238382de">b96324da…82de</a></td><td class="mono">300000</td><td><a href="/experiments/csfs-rekey-ladder/">Experiment page</a></td></tr></tbody></table></div></section>
 <section><h2>What the paper does not claim</h2><ul class="points"><li>Capability, not efficiency: these scripts and witnesses are larger, and the dedicated opcodes are far cheaper.</li><li>Signer-participating spends only; keyless covenants are out of scope.</li><li>Not an argument that CAT is harmless, and no position for or against activating any opcode.</li></ul></section>
@@ -145,7 +139,6 @@
   &quot;orcid&quot;: &quot;https://orcid.org/0009-0001-1599-092X&quot;,
   &quot;date&quot;: &quot;2026-06-25&quot;,
   &quot;pages&quot;: 29,
-  &quot;pdf&quot;: &quot;https://bitcoincoding.dev/research/csfs-cat-covenant/paper.pdf&quot;,
   &quot;ssrn&quot;: &quot;https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7003839&quot;,
   &quot;discussion&quot;: &quot;https://delvingbitcoin.org/t/2659&quot;,
   &quot;reproduction&quot;: &quot;https://github.com/aaron-recompile/btcaaron/tree/main/examples/csfs_cat_covenant_parity&quot;,

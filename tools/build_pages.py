@@ -275,6 +275,40 @@ PAPER = {
     ],
 }
 
+ARXIV_PAPER = {
+    "slug": "research/ctv-without-ctv",
+    "arxiv": "2611.38616",
+    "kind": "Paper · November 2026 · arXiv",
+    "title": "CTV without CTV",
+    "full_title": "CTV Without CTV: Verified Template Checks and Reusable State Authorization with CSFS+CAT",
+    "authors": ["Baixing Liu", "Aaron Zhang", "Ramble Lan", "Xuan Ding"],
+    "date": "2026-11-28",
+    "categories": "cs.CE, cs.CR",
+    "description": "A CSFS+CAT Tapscript macro that checks the 32-byte BIP-119 CTV template hash for a bounded family of single-input Taproot transactions, with proofs, and a two-party state-replacement prototype confirmed on Bitcoin Inquisition regtest and public Signet.",
+    "abstract": [
+        "Can template authorization remain reusable when a payment channel state spends a different previous output? We use the proposed CAT and CHECKSIGFROMSTACK (CSFS) opcodes to construct a Tapscript macro that checks the 32-byte BIP-119 CHECKTEMPLATEVERIFY (CTV) predicate for a defined family of single-input Taproot transactions with fixed output-script lengths. A publicly refreshable auxiliary signature, checked by both CSFS and CHECKSIG, binds witness-supplied fields to the actual transaction. A separate participant signature authorizes the template hash and remains valid across eligible previous outputs sharing that hash. Unlike the auxiliary signature, this authorization need not commit to the spent outpoint, amount, or tapleaf.",
+        "We prove soundness, public completeness, and stack preservation for the macro, and give conditions for substituting it into a CTV+CSFS state-replacement protocol. An executable compiler and Bitcoin Inquisition experiments on regtest and public Signet demonstrate a confirmed stale-state override and delayed settlement in a two-party, three-update prototype with public recovery data. The measured update costs 496 vB, versus 241 vB with native CTV+CSFS. The result is a bounded, higher-cost route to state replacement under proposed opcodes, without native CTV or ANYPREVOUT.",
+    ],
+    "ideas": [
+        ("Two signatures, two jobs", "A public auxiliary signature, checked by both CSFS and CHECKSIG, pins the witness fields to the real transaction. A separate participant signature authorizes only the template hash."),
+        ("Reusable authorization", "Because the participant signature does not commit to the spent outpoint, amount or tapleaf, one state authorization stays valid across every eligible previous output with the same template hash."),
+        ("A proved substitution", "The macro checks the complete BIP-119 template predicate for the stated family, so it can stand in for native CTV inside a CTV+CSFS state-replacement protocol."),
+    ],
+    # (path, regtest heights native/emulated, Signet heights native/emulated, vsize native/emulated, fee sat)
+    "paths": [
+        ("S0 → S1 (update)", "105/105", "322226/322226", "241/496", 600),
+        ("S1 → S3 (stale-state override)", "108/108", "322227/322227", "241/496", 1200),
+        ("S3 → payouts (settlement)", "112/112", "322231/322232", "185/434", 600),
+    ],
+    "keywords": ["Bitcoin covenants", "OP_CHECKTEMPLATEVERIFY", "BIP 119", "OP_CAT", "BIP 347", "OP_CHECKSIGFROMSTACK", "BIP 348", "Tapscript", "Lightning Symmetry", "eltoo", "Bitcoin Inquisition"],
+    "not_claimed": [
+        "Not an unrestricted replacement for BIP-119: single input, bounded outputs with fixed output-script lengths, empty scriptSigs.",
+        "Higher cost: 255 extra vB per update and 249 per settlement against native CTV+CSFS.",
+        "Not production channel security: no fee bumping, reorganization recovery, HTLCs or routing, and invalid candidates were tested with testmempoolaccept rather than mined.",
+        "No position for or against activating any opcode.",
+    ],
+}
+
 NAV = '<nav><div class="wrap"><a class="site" href="/">bitcoincoding.dev</a><ul><li><a href="/#books">Books</a></li><li><a href="/#research">Research</a></li><li><a href="/#experiments">Experiments</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#tools">Tools</a></li><li><a href="/#about">About</a></li></ul></div></nav>'
 FOOTER = '<footer><span>© Aaron Zhang · <a href="/">bitcoincoding.dev</a></span><a href="https://github.com/aaron-recompile">github.com/aaron-recompile</a></footer>'
 PERSON_REF = {"@type": "Person", "@id": PERSON_ID, "name": "Aaron Zhang", "alternateName": "Aaron Recompile", "url": f"{SITE}/#about"}
@@ -431,10 +465,9 @@ def build_experiment(e, index_html):
 
 def build_paper(p):
     url = f"{SITE}/{p['slug']}/"
-    pdf = url + "paper.pdf"
     facts = {
         "page": url, "title": p["full_title"], "short_title": p["title"], "author": "Aaron Zhang (Aaron Recompile)",
-        "orcid": "https://orcid.org/0009-0001-1599-092X", "date": p["date"], "pages": p["pages"], "pdf": pdf,
+        "orcid": "https://orcid.org/0009-0001-1599-092X", "date": p["date"], "pages": p["pages"],
         "ssrn": p["ssrn"], "discussion": p["delving"], "reproduction": p["repro"], "keywords": p["keywords"],
         "abstract": [plain(a) for a in p["abstract"]],
         "on_chain_demonstrations": [{"pattern": n, "what": plain(w), "txid": t, "block": b, "explorer": MEMPOOL + t} for n, w, t, b, _ in p["demos"]],
@@ -446,7 +479,6 @@ def build_paper(p):
          "url": url, "datePublished": p["date"], "inLanguage": "en", "numberOfPages": p["pages"],
          "author": {**PERSON_REF, "sameAs": ["https://orcid.org/0009-0001-1599-092X"]},
          "keywords": ", ".join(p["keywords"]), "about": [THING["bitcoin"], THING["taproot"], THING["script"], THING["schnorr"]],
-         "encoding": {"@type": "MediaObject", "contentUrl": pdf, "encodingFormat": "application/pdf"},
          "sameAs": [p["ssrn"]], "discussionUrl": p["delving"], "isAccessibleForFree": True},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "bitcoincoding.dev", "item": SITE + "/"},
@@ -456,7 +488,7 @@ def build_paper(p):
     # Highwire Press tags: what Google Scholar reads.
     scholar = "".join(f'<meta name="{k}" content="{esc(v)}">\n' for k, v in [
         ("citation_title", p["full_title"]), ("citation_author", "Zhang, Aaron"),
-        ("citation_publication_date", p["date"].replace("-", "/")), ("citation_pdf_url", pdf),
+        ("citation_publication_date", p["date"].replace("-", "/")),
         ("citation_abstract_html_url", url), ("citation_language", "en"),
         ("citation_keywords", "; ".join(p["keywords"])), ("citation_technical_report_institution", "SSRN"),
         ("citation_technical_report_number", "7003839")])
@@ -471,11 +503,55 @@ def build_paper(p):
             f'<p class="subtitle">{esc(p["full_title"])}</p>',
             f'<p class="lede">{esc(p["description"])}</p>',
             f'<div class="facts"><span class="chip">Aaron Zhang</span><span class="chip">{p["pages"]} pages</span><span class="chip ok">✓ 3 on-chain demonstrations</span></div>',
-            f'<div class="actions"><a class="btn primary" href="paper.pdf">{ICON_DOC}Read the PDF</a><a class="btn" href="{p["ssrn"]}">SSRN</a><a class="btn" href="{p["delving"]}">{ICON_TALK}Delving Bitcoin</a></div></div></header>',
+            f'<div class="actions"><a class="btn primary" href="{p["ssrn"]}">{ICON_DOC}Read on SSRN</a><a class="btn" href="{p["delving"]}">{ICON_TALK}Delving Bitcoin</a></div></div></header>',
             '<section><h2>Abstract</h2>' + "".join(f"<p>{a}</p>" for a in p["abstract"]) + '</section>',
             '<section><h2>Three on-chain demonstrations</h2><div class="tablewrap"><table><thead><tr><th>Pattern</th><th>Transaction</th><th>Block</th><th></th></tr></thead><tbody>' + demo_rows + '</tbody></table></div></section>',
             '<section><h2>What the paper does not claim</h2><ul class="points">' + "".join(f"<li>{esc(x)}</li>" for x in p["not_claimed"]) + '</ul></section>',
             f'<section><h2>Reproduce</h2><p>Every construction can be checked from its confirmed witness on a block explorer; no private keys are needed. The reproduction package lives in <a href="{p["repro"]}">btcaaron</a>.</p></section>',
+            f'<section><h2>Cite</h2><pre><code>{esc(bibtex)}</code></pre></section>',
+            record_block(facts), FOOTER, '</main>\n</body>\n</html>\n']
+    write_page(p["slug"], "\n".join(body), facts)
+
+
+def build_arxiv_paper(p):
+    url = f"{SITE}/{p['slug']}/"
+    abs_url = f"https://arxiv.org/abs/{p['arxiv']}"
+    authors = p["authors"]
+    person = lambda n: PERSON_REF if n == "Aaron Zhang" else {"@type": "Person", "name": n}
+    facts = {
+        "page": url, "title": p["full_title"], "short_title": p["title"], "authors": authors,
+        "date": p["date"], "arxiv": abs_url, "arxiv_id": p["arxiv"], "categories": p["categories"],
+        "keywords": p["keywords"], "abstract": p["abstract"],
+        "confirmed_paths": [{"path": a, "regtest_heights_native_emulated": b, "signet_heights_native_emulated": c,
+                             "vsize_native_emulated": d, "fee_sat": e} for a, b, c, d, e in p["paths"]],
+        "does_not_claim": p["not_claimed"],
+    }
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ScholarlyArticle", "@id": url + "#paper", "headline": p["full_title"], "alternativeHeadline": p["title"],
+         "name": p["full_title"], "abstract": " ".join(p["abstract"]), "description": p["description"],
+         "url": url, "datePublished": p["date"], "inLanguage": "en", "author": [person(n) for n in authors],
+         "keywords": ", ".join(p["keywords"]), "about": [THING["bitcoin"], THING["taproot"], THING["script"], THING["schnorr"]],
+         "sameAs": [abs_url], "isAccessibleForFree": True},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "bitcoincoding.dev", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Research", "item": SITE + "/#research"},
+            {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]},
+    ]}
+    bibtex = ("@misc{liu2026ctvwithoutctv,\n  author        = {" + " and ".join(authors) + "},\n  title         = {" + p["full_title"] + "},\n"
+              "  year          = {2026},\n  eprint        = {" + p["arxiv"] + "},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CE},\n  url           = {" + abs_url + "}\n}")
+    path_rows = "".join(f"<tr><td>{esc(a)}</td><td class=\"mono\">{c}</td><td class=\"mono\">{d}</td><td class=\"mono\">{e}</td></tr>" for a, b, c, d, e in p["paths"])
+    body = [head(p["title"], p["description"], url, jsonld),
+            '<p class="crumb"><a href="/">bitcoincoding.dev</a> / <a href="/#research">Research</a></p>',
+            f'<header class="top"><div><div class="kind">{esc(p["kind"])}</div><h1>{esc(p["title"])}</h1>',
+            f'<p class="subtitle">{esc(p["full_title"])}</p>',
+            f'<p class="lede">{esc(p["description"])}</p>',
+            '<div class="facts">' + "".join(f'<span class="chip">{esc(n)}</span>' for n in authors) + '<span class="chip ok">✓ confirmed on public Signet</span></div>',
+            f'<div class="actions"><a class="btn primary" href="{abs_url}">{ICON_DOC}Read on arXiv</a></div></div></header>',
+            '<section><h2>Abstract</h2>' + "".join(f"<p>{esc(a)}</p>" for a in p["abstract"]) + '</section>',
+            '<section><h2>The idea in three parts</h2><ul class="points">' + "".join(f"<li><strong>{esc(t)}.</strong> {esc(x)}</li>" for t, x in p["ideas"]) + '</ul></section>',
+            '<section><h2>Confirmed state-replacement path</h2><p>Native CTV+CSFS and the CSFS+CAT emulation ran the same two-party, three-update path on Bitcoin Inquisition v29.4-inq. Values are native/emulated.</p>'
+            '<div class="tablewrap"><table><thead><tr><th>Step</th><th>Signet height</th><th>Size (vB)</th><th>Fee (sat)</th></tr></thead><tbody>' + path_rows + '</tbody></table></div></section>',
+            '<section><h2>What the paper does not claim</h2><ul class="points">' + "".join(f"<li>{esc(x)}</li>" for x in p["not_claimed"]) + '</ul></section>',
             f'<section><h2>Cite</h2><pre><code>{esc(bibtex)}</code></pre></section>',
             record_block(facts), FOOTER, '</main>\n</body>\n</html>\n']
     write_page(p["slug"], "\n".join(body), facts)
@@ -523,7 +599,7 @@ BFS_PAGES = [
 
 
 def build_sitemap():
-    urls = [SITE + "/"] + [f"{SITE}/{x['slug']}/" for x in [PAPER] + EXPERIMENTS]
+    urls = [SITE + "/"] + [f"{SITE}/{x['slug']}/" for x in [PAPER, ARXIV_PAPER] + EXPERIMENTS]
     urls += [f"{SITE}/mastering-taproot-interactive/", f"{SITE}/bitcoin-from-scratch-interactive/"]
     urls += [f"{SITE}/mastering-taproot-interactive/notebooks/en/{c}.html" for c in TAPROOT_CHAPTERS]
     urls += [f"{SITE}/bitcoin-from-scratch-interactive{p}/" for p in BFS_PAGES]
@@ -548,7 +624,8 @@ def build_llms():
         "- [The Grammar of Extensibility](https://slots.bitcoincoding.dev/) (Volume II): Bitcoin's reserved upgrade slots at the byte level and which one CAT, CSFS, CTV and APO plug into.",
         "",
         "## Research",
-        f"- [{PAPER['full_title']}]({SITE}/{PAPER['slug']}/): {PAPER['description']} PDF: {SITE}/{PAPER['slug']}/paper.pdf",
+        f"- [{PAPER['full_title']}]({SITE}/{PAPER['slug']}/): {PAPER['description']}",
+        f"- [CTV Without CTV: Verified Template Checks and Reusable State Authorization with CSFS+CAT]({SITE}/{ARXIV_PAPER['slug']}/) (arXiv:2611.38616, November 2026; Baixing Liu, Aaron Zhang, Ramble Lan, Xuan Ding): a CSFS+CAT Tapscript macro that checks the BIP-119 CTV template hash for single-input Taproot transactions with fixed output-script lengths, with proofs of soundness and completeness and a two-party state-replacement prototype on Bitcoin Inquisition regtest and public Signet (496 vB per update versus 241 vB with native CTV+CSFS).",
         "",
         "## Experiments (open problems posed by other builders, answered in code)",
     ]
@@ -576,6 +653,7 @@ if __name__ == "__main__":
     for e in EXPERIMENTS:
         build_experiment(e, index_html)
     build_paper(PAPER)
+    build_arxiv_paper(ARXIV_PAPER)
     build_sitemap()
     build_llms()
-    print("built", len(EXPERIMENTS) + 1, "pages, sitemap.xml, llms.txt")
+    print("built", len(EXPERIMENTS) + 2, "pages, sitemap.xml, llms.txt")

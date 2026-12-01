@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTV without CTV · bitcoincoding.dev</title>
+<meta name="description" content="A CSFS+CAT Tapscript macro that checks the 32-byte BIP-119 CTV template hash for a bounded family of single-input Taproot transactions, with proofs, and a two-party state-replacement prototype confirmed on Bitcoin Inquisition regtest and public Signet.">
+<meta name="author" content="Aaron Zhang">
+<link rel="canonical" href="https://bitcoincoding.dev/research/ctv-without-ctv/">
+<link rel="alternate" type="application/json" href="facts.json" title="Machine-readable facts for this page">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="bitcoincoding.dev">
+<meta property="og:title" content="CTV without CTV">
+<meta property="og:description" content="A CSFS+CAT Tapscript macro that checks the 32-byte BIP-119 CTV template hash for a bounded family of single-input Taproot transactions, with proofs, and a two-party state-replacement prototype confirmed on Bitcoin Inquisition regtest and public Signet.">
+<meta property="og:url" content="https://bitcoincoding.dev/research/ctv-without-ctv/">
+<meta property="og:image" content="https://bitcoincoding.dev/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@aaron_recompile">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script data-goatcounter="https://bitcoincoding.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/assets/page.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://bitcoincoding.dev/research/ctv-without-ctv/#paper",
+   "headline": "CTV Without CTV: Verified Template Checks and Reusable State Authorization with CSFS+CAT",
+   "alternativeHeadline": "CTV without CTV",
+   "name": "CTV Without CTV: Verified Template Checks and Reusable State Authorization with CSFS+CAT",
+   "abstract": "Can template authorization remain reusable when a payment channel state spends a different previous output? We use the proposed CAT and CHECKSIGFROMSTACK (CSFS) opcodes to construct a Tapscript macro that checks the 32-byte BIP-119 CHECKTEMPLATEVERIFY (CTV) predicate for a defined family of single-input Taproot transactions with fixed output-script lengths. A publicly refreshable auxiliary signature, checked by both CSFS and CHECKSIG, binds witness-supplied fields to the actual transaction. A separate participant signature authorizes the template hash and remains valid across eligible previous outputs sharing that hash. Unlike the auxiliary signature, this authorization need not commit to the spent outpoint, amount, or tapleaf. We prove soundness, public completeness, and stack preservation for the macro, and give conditions for substituting it into a CTV+CSFS state-replacement protocol. An executable compiler and Bitcoin Inquisition experiments on regtest and public Signet demonstrate a confirmed stale-state override and delayed settlement in a two-party, three-update prototype with public recovery data. The measured update costs 496 vB, versus 241 vB with native CTV+CSFS. The result is a bounded, higher-cost route to state replacement under proposed opcodes, without native CTV or ANYPREVOUT.",
+   "description": "A CSFS+CAT Tapscript macro that checks the 32-byte BIP-119 CTV template hash for a bounded family of single-input Taproot transactions, with proofs, and a two-party state-replacement prototype confirmed on Bitcoin Inquisition regtest and public Signet.",
+   "url": "https://bitcoincoding.dev/research/ctv-without-ctv/",
+   "datePublished": "2026-11-28",
+   "inLanguage": "en",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Baixing Liu"
+    },
+    {
+     "@type": "Person",
+     "@id": "https://bitcoincoding.dev/#aaron",
+     "name": "Aaron Zhang",
+     "alternateName": "Aaron Recompile",
+     "url": "https://bitcoincoding.dev/#about"
+    },
+    {
+     "@type": "Person",
+     "name": "Ramble Lan"
+    },
+    {
+     "@type": "Person",
+     "name": "Xuan Ding"
+    }
+   ],
+   "keywords": "Bitcoin covenants, OP_CHECKTEMPLATEVERIFY, BIP 119, OP_CAT, BIP 347, OP_CHECKSIGFROMSTACK, BIP 348, Tapscript, Lightning Symmetry, eltoo, Bitcoin Inquisition",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Bitcoin",
+     "sameAs": "https://www.wikidata.org/wiki/Q131723"
+    },
+    {
+     "@type": "Thing",
+     "name": "Taproot",
+     "sameAs": "https://www.wikidata.org/wiki/Q107377077"
+    },
+    {
+     "@type": "Thing",
+     "name": "Bitcoin Script",
+     "sameAs": "https://www.wikidata.org/wiki/Q96472816"
+    },
+    {
+     "@type": "Thing",
+     "name": "Schnorr digital signature scheme",
+     "sameAs": "https://www.wikidata.org/wiki/Q1465057"
+    }
+   ],
+   "sameAs": [
+    "https://arxiv.org/abs/2611.38616"
+   ],
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "bitcoincoding.dev",
+     "item": "https://bitcoincoding.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Research",
+     "item": "https://bitcoincoding.dev/#research"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "CTV without CTV",
+     "item": "https://bitcoincoding.dev/research/ctv-without-ctv/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav><div class="wrap"><a class="site" href="/">bitcoincoding.dev</a><ul><li><a href="/#books">Books</a></li><li><a href="/#research">Research</a></li><li><a href="/#experiments">Experiments</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#tools">Tools</a></li><li><a href="/#about">About</a></li></ul></div></nav>
+<main class="wrap">
+
+<p class="crumb"><a href="/">bitcoincoding.dev</a> / <a href="/#research">Research</a></p>
+<header class="top"><div><div class="kind">Paper · November 2026 · arXiv</div><h1>CTV without CTV</h1>
+<p class="subtitle">CTV Without CTV: Verified Template Checks and Reusable State Authorization with CSFS+CAT</p>
+<p class="lede">A CSFS+CAT Tapscript macro that checks the 32-byte BIP-119 CTV template hash for a bounded family of single-input Taproot transactions, with proofs, and a two-party state-replacement prototype confirmed on Bitcoin Inquisition regtest and public Signet.</p>
+<div class="facts"><span class="chip">Baixing Liu</span><span class="chip">Aaron Zhang</span><span class="chip">Ramble Lan</span><span class="chip">Xuan Ding</span><span class="chip ok">✓ confirmed on public Signet</span></div>
+<div class="actions"><a class="btn primary" href="https://arxiv.org/abs/2611.38616"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Read on arXiv</a></div></div></header>
+<section><h2>Abstract</h2><p>Can template authorization remain reusable when a payment channel state spends a different previous output? We use the proposed CAT and CHECKSIGFROMSTACK (CSFS) opcodes to construct a Tapscript macro that checks the 32-byte BIP-119 CHECKTEMPLATEVERIFY (CTV) predicate for a defined family of single-input Taproot transactions with fixed output-script lengths. A publicly refreshable auxiliary signature, checked by both CSFS and CHECKSIG, binds witness-supplied fields to the actual transaction. A separate participant signature authorizes the template hash and remains valid across eligible previous outputs sharing that hash. Unlike the auxiliary signature, this authorization need not commit to the spent outpoint, amount, or tapleaf.</p><p>We prove soundness, public completeness, and stack preservation for the macro, and give conditions for substituting it into a CTV+CSFS state-replacement protocol. An executable compiler and Bitcoin Inquisition experiments on regtest and public Signet demonstrate a confirmed stale-state override and delayed settlement in a two-party, three-update prototype with public recovery data. The measured update costs 496 vB, versus 241 vB with native CTV+CSFS. The result is a bounded, higher-cost route to state replacement under proposed opcodes, without native CTV or ANYPREVOUT.</p></section>
+<section><h2>The idea in three parts</h2><ul class="points"><li><strong>Two signatures, two jobs.</strong> A public auxiliary signature, checked by both CSFS and CHECKSIG, pins the witness fields to the real transaction. A separate participant signature authorizes only the template hash.</li><li><strong>Reusable authorization.</strong> Because the participant signature does not commit to the spent outpoint, amount or tapleaf, one state authorization stays valid across every eligible previous output with the same template hash.</li><li><strong>A proved substitution.</strong> The macro checks the complete BIP-119 template predicate for the stated family, so it can stand in for native CTV inside a CTV+CSFS state-replacement protocol.</li></ul></section>
+<section><h2>Confirmed state-replacement path</h2><p>Native CTV+CSFS and the CSFS+CAT emulation ran the same two-party, three-update path on Bitcoin Inquisition v29.4-inq. Values are native/emulated.</p><div class="tablewrap"><table><thead><tr><th>Step</th><th>Signet height</th><th>Size (vB)</th><th>Fee (sat)</th></tr></thead><tbody><tr><td>S0 → S1 (update)</td><td class="mono">322226/322226</td><td class="mono">241/496</td><td class="mono">600</td></tr><tr><td>S1 → S3 (stale-state override)</td><td class="mono">322227/322227</td><td class="mono">241/496</td><td class="mono">1200</td></tr><tr><td>S3 → payouts (settlement)</td><td class="mono">322231/322232</td><td class="mono">185/434</td><td class="mono">600</td></tr></tbody></table></div></section>
+<section><h2>What the paper does not claim</h2><ul class="points"><li>Not an unrestricted replacement for BIP-119: single input, bounded outputs with fixed output-script lengths, empty scriptSigs.</li><li>Higher cost: 255 extra vB per update and 249 per settlement against native CTV+CSFS.</li><li>Not production channel security: no fee bumping, reorganization recovery, HTLCs or routing, and invalid candidates were tested with testmempoolaccept rather than mined.</li><li>No position for or against activating any opcode.</li></ul></section>
+<section><h2>Cite</h2><pre><code>@misc{liu2026ctvwithoutctv,
+  author        = {Baixing Liu and Aaron Zhang and Ramble Lan and Xuan Ding},
+  title         = {CTV Without CTV: Verified Template Checks and Reusable State Authorization with CSFS+CAT},
+  year          = {2026},
+  eprint        = {2611.38616},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CE},
+  url           = {https://arxiv.org/abs/2611.38616}
+}</code></pre></section>
+<details class="record"><summary>Technical record · facts.json</summary><pre><code>{
+  &quot;page&quot;: &quot;https://bitcoincoding.dev/research/ctv-without-ctv/&quot;,
+  &quot;title&quot;: &quot;CTV Without CTV: Verified Template Checks and Reusable State Authorization with CSFS+CAT&quot;,
+  &quot;short_title&quot;: &quot;CTV without CTV&quot;,
+  &quot;authors&quot;: [
+    &quot;Baixing Liu&quot;,
+    &quot;Aaron Zhang&quot;,
+    &quot;Ramble Lan&quot;,
+    &quot;Xuan Ding&quot;
+  ],
+  &quot;date&quot;: &quot;2026-11-28&quot;,
+  &quot;arxiv&quot;: &quot;https://arxiv.org/abs/2611.38616&quot;,
+  &quot;arxiv_id&quot;: &quot;2611.38616&quot;,
+  &quot;categories&quot;: &quot;cs.CE, cs.CR&quot;,
+  &quot;keywords&quot;: [
+    &quot;Bitcoin covenants&quot;,
+    &quot;OP_CHECKTEMPLATEVERIFY&quot;,
+    &quot;BIP 119&quot;,
+    &quot;OP_CAT&quot;,
+    &quot;BIP 347&quot;,
+    &quot;OP_CHECKSIGFROMSTACK&quot;,
+    &quot;BIP 348&quot;,
+    &quot;Tapscript&quot;,
+    &quot;Lightning Symmetry&quot;,
+    &quot;eltoo&quot;,
+    &quot;Bitcoin Inquisition&quot;
+  ],
+  &quot;abstract&quot;: [
+    &quot;Can template authorization remain reusable when a payment channel state spends a different previous output? We use the proposed CAT and CHECKSIGFROMSTACK (CSFS) opcodes to construct a Tapscript macro that checks the 32-byte BIP-119 CHECKTEMPLATEVERIFY (CTV) predicate for a defined family of single-input Taproot transactions with fixed output-script lengths. A publicly refreshable auxiliary signature, checked by both CSFS and CHECKSIG, binds witness-supplied fields to the actual transaction. A separate participant signature authorizes the template hash and remains valid across eligible previous outputs sharing that hash. Unlike the auxiliary signature, this authorization need not commit to the spent outpoint, amount, or tapleaf.&quot;,
+    &quot;We prove soundness, public completeness, and stack preservation for the macro, and give conditions for substituting it into a CTV+CSFS state-replacement protocol. An executable compiler and Bitcoin Inquisition experiments on regtest and public Signet demonstrate a confirmed stale-state override and delayed settlement in a two-party, three-update prototype with public recovery data. The measured update costs 496 vB, versus 241 vB with native CTV+CSFS. The result is a bounded, higher-cost route to state replacement under proposed opcodes, without native CTV or ANYPREVOUT.&quot;
+  ],
+  &quot;confirmed_paths&quot;: [
+    {
+      &quot;path&quot;: &quot;S0 → S1 (update)&quot;,
+      &quot;regtest_heights_native_emulated&quot;: &quot;105/105&quot;,
+      &quot;signet_heights_native_emulated&quot;: &quot;322226/322226&quot;,
+      &quot;vsize_native_emulated&quot;: &quot;241/496&quot;,
+      &quot;fee_sat&quot;: 600
+    },
+    {
+      &quot;path&quot;: &quot;S1 → S3 (stale-state override)&quot;,
+      &quot;regtest_heights_native_emulated&quot;: &quot;108/108&quot;,
+      &quot;signet_heights_native_emulated&quot;: &quot;322227/322227&quot;,
+      &quot;vsize_native_emulated&quot;: &quot;241/496&quot;,
+      &quot;fee_sat&quot;: 1200
+    },
+    {
+      &quot;path&quot;: &quot;S3 → payouts (settlement)&quot;,
+      &quot;regtest_heights_native_emulated&quot;: &quot;112/112&quot;,
+      &quot;signet_heights_native_emulated&quot;: &quot;322231/322232&quot;,
+      &quot;vsize_native_emulated&quot;: &quot;185/434&quot;,
+      &quot;fee_sat&quot;: 600
+    }
+  ],
+  &quot;does_not_claim&quot;: [
+    &quot;Not an unrestricted replacement for BIP-119: single input, bounded outputs with fixed output-script lengths, empty scriptSigs.&quot;,
+    &quot;Higher cost: 255 extra vB per update and 249 per settlement against native CTV+CSFS.&quot;,
+    &quot;Not production channel security: no fee bumping, reorganization recovery, HTLCs or routing, and invalid candidates were tested with testmempoolaccept rather than mined.&quot;,
+    &quot;No position for or against activating any opcode.&quot;
+  ]
+}</code></pre></details>
+<footer><span>© Aaron Zhang · <a href="/">bitcoincoding.dev</a></span><a href="https://github.com/aaron-recompile">github.com/aaron-recompile</a></footer>
+</main>
+</body>
+</html>
